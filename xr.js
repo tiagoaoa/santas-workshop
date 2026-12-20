@@ -28,8 +28,6 @@ export class Immersive {
     anchor = new SheetAnchor();
     ended = false;
     missing = 0;
-    prompt = document.getElementById('xrPrompt');
-    hint = document.getElementById('xrHint');
     gl;
     immersive = false;
     constructor(e, canvas, events) {
@@ -41,11 +39,10 @@ export class Immersive {
     async start() {
         try {
             // Called synchronously from the player's choice in the AR dialog.
-            const tree = this.canvas.dataset.game === 'tree';
             const session = await navigator.xr.requestSession('immersive-ar', {
                 requiredFeatures: ['local', 'camera-access', 'dom-overlay'],
-                optionalFeatures: tree ? ['anchors', 'light-estimation', 'depth-sensing'] : ['anchors'],
-                depthSensing: tree ? { usagePreference: ['cpu-optimized'], dataFormatPreference: ['luminance-alpha', 'float32'] } : undefined,
+                optionalFeatures: ['anchors', 'light-estimation', 'depth-sensing'],
+                depthSensing: { usagePreference: ['cpu-optimized'], dataFormatPreference: ['luminance-alpha', 'float32'] },
                 domOverlay: { root: document.querySelector('#stage') }
             });
             if (this.ended) {
@@ -75,11 +72,10 @@ export class Immersive {
             this.base = base;
             this.binding = new XRWebGLBinding(session, gl);
             this.layer = new XRWebGLLayer(session, gl, { depth: true, alpha: false, antialias: true,
-                framebufferScaleFactor: Math.min(1, 1760 / (window.innerWidth * devicePixelRatio)) });
+                framebufferScaleFactor: Math.min(1, 1800 / (Math.max(window.innerWidth, window.innerHeight) * devicePixelRatio)) });
             session.updateRenderState({ baseLayer: this.layer, depthNear: .02, depthFar: 20 });
             this.readback = new XRImage(gl);
-            if (tree)
-                this.room = new Environment(this.e, session);
+            this.room = new Environment(this.e, session);
             this.tracking = new Tracking(this.e, this.canvas, () => this.fail(Error('XR image reader unavailable')));
             this.immersive = true;
             document.body.classList.add('xr');
@@ -88,13 +84,6 @@ export class Immersive {
         catch (error) {
             this.fail(error);
         }
-    }
-    explain(text) {
-        if (this.prompt.hidden)
-            this.events.pause();
-        if (this.hint.textContent !== text)
-            this.hint.textContent = text;
-        this.prompt.hidden = false;
     }
     draw = (time, frame) => {
         if (this.ended)
@@ -108,25 +97,21 @@ export class Immersive {
                 return;
             if (!view || !viewport) {
                 if (++this.missing >= 12)
-                    this.explain('Point back at your table and move the phone slowly.');
+                    this.events.waiting('room');
                 return;
             }
             if (pose.views.length !== 1 || viewport.x || viewport.y)
                 throw Error('Single handheld view required');
-            if (viewport.width <= viewport.height) {
-                this.explain('Turn your phone sideways to play.');
-                return;
-            }
             const image = view.camera && this.binding.getCameraImage(view.camera);
             if (!image) {
                 if (++this.missing >= 90)
                     this.fail(Error('No synchronized camera stream'));
                 else if (this.missing >= 12)
-                    this.explain('Waiting for the camera…');
+                    this.events.waiting('camera');
                 return;
             }
             this.missing = 0;
-            this.prompt.hidden = true;
+            this.events.waiting(null);
             this.frame = frame;
             const projection = view.projectionMatrix;
             const worldFromView = view.transform.matrix.slice();
@@ -172,7 +157,7 @@ export class Immersive {
         this.tracking?.close();
         this.readback?.close();
         this.anchor.reset();
-        this.prompt.hidden = true;
+        this.events.waiting(null);
         document.body.classList.remove('xr');
         void this.session?.end().catch(() => { });
     }

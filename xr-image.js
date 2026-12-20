@@ -41,7 +41,7 @@ export class XRImage {
     }
     read(image, aspect, projection) {
         const gl = this.gl;
-        const width = 848, height = Math.round(width / aspect);
+        const width = aspect < 1 ? Math.round(1056 * aspect) : 848, height = Math.round(width / aspect);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindFramebuffer(gl.FRAMEBUFFER, this.buffer);
         if (width !== this.width || height !== this.height) {

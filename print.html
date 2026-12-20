@@ -1,55 +1,56 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#082b27">
-  <title>Print a play mat · Santa’s Workshop</title>
+  <meta name="theme-color" content="#052f29">
+  <title>Jingle Tree · Imprimir a folha</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="print.css">
 </head>
 <body>
-  <main class="paper">
-    <nav><a href="./" aria-label="Back to the game"><img src="icon.svg" alt="" width="38" height="38">Santa’s Workshop</a><a href="./">Play now</a></nav>
+  <main>
+    <nav>
+      <a id="toGame" href="./"><span aria-hidden="true">←</span> <span data-en="Play now">Jogar agora</span></a>
+      <button class="quiet" id="toggle" lang="en-GB" hidden>English</button>
+    </nav>
     <section>
       <div class="art">
-        <div class="mat">
-          <img src="mat.webp" alt="Christmas play mat with the six camera markers and the online game QR code">
-        </div>
-        <button id="expand" type="button" aria-haspopup="dialog" hidden>
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none">
-            <path d="M7 2H2v5m11-5h5v5M2 13v5h5m11-5v5h-5M7 7h6v6H7z"/>
-          </svg>
-          Show large QR code
+        <img class="mat" src="mat.webp" alt="Jingle Tree">
+        <button id="expand" type="button" class="plain" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2H2v5m11-5h5v5M2 13v5h5m11-5v5h-5M7 7h6v6H7z"/></svg>
+          <span data-en="Show large QR code">Ampliar o código QR</span>
         </button>
       </div>
-      <div>
-        <span class="eyebrow">NORTH POLE &nbsp; ✦ &nbsp; PARCEL DEPOT</span>
-        <h1>Print a play mat</h1>
-        <p>One sheet for both games. Scan the code with a phone, turn it sideways and allow the camera.</p>
+      <div class="copy">
+        <h1 data-en="Print the game sheet">Imprima a folha do jogo</h1>
+        <p data-en="Print at 100% or actual size. Check that the line measures 40 mm.">Imprima em 100% ou no tamanho real. Confira se a linha mede 40 mm.</p>
         <div class="downloads">
           <a class="primary" href="Workshop-A4.pdf" id="a4" download="Workshop-A4.pdf">A4 <small>PDF</small></a>
-          <a href="Workshop-Letter.pdf" id="letter" download="Workshop-Letter.pdf">US Letter <small>PDF</small></a>
+          <a class="outline" href="Workshop-Letter.pdf" id="letter" download="Workshop-Letter.pdf"><span data-en="US Letter">Carta</span> <small>PDF</small></a>
         </div>
-        <p id="caption">Already printed an older mat? <a href="Workshop-QR-label.pdf" id="label" download="Workshop-QR-label.pdf">Get a replacement QR label</a> to cover the old code.</p>
-        <p id="address"><a href="https://tiagoaoa.github.io/santas-workshop/">https://tiagoaoa.github.io/santas-workshop/</a></p>
+        <p data-en="If your sheet already has the six squares, you can keep using it.">Se a sua folha já tem os seis quadrados, pode continuar usando a mesma.</p>
+        <a class="plain" href="Workshop-QR-label.pdf" id="label" download="Workshop-QR-label.pdf" data-en="Replace an old QR code">Trocar o código QR antigo</a>
       </div>
     </section>
     <ol>
-      <li><b>Print at 100%</b>Choose actual size. Check the line measures 40 mm.</li>
-      <li><b>Lay it flat</b>Keep the six black squares clear and the paper still.</li>
-      <li><b>Point and play</b>Find all ten ornaments or load twenty gifts into the sleigh.</li>
+      <li data-en="Lay the sheet flat on a table. Leave all six squares visible.">Ponha a folha na mesa com os seis quadrados visíveis.</li>
+      <li data-en="Scan the QR code with your phone. Choose a language and tap Use camera.">Leia o código QR com o celular. Escolha seu idioma e toque em Usar a câmera.</li>
+      <li data-en="Aim at the sheet. When the tree appears, point at an ornament or tap it on screen.">Aponte para a folha. Quando a árvore aparecer, aponte para um enfeite ou toque nele na tela.</li>
     </ol>
-    <footer><a href="./">Back to the game</a><a href="licenses/print.txt">Print credits</a></footer>
+    <footer>
+      <a id="address" href="https://tiagoaoa.github.io/santas-workshop/">https://tiagoaoa.github.io/santas-workshop/</a>
+      <a href="licenses/print.txt" data-en="Print credits">Créditos de impressão</a>
+    </footer>
   </main>
   <dialog id="share" aria-labelledby="shareTitle">
     <form method="dialog">
-      <button class="close" aria-label="Close QR code">×</button>
-      <div id="bigCode"><img alt="Scan to play Santa’s Workshop on GitHub Pages" src="Workshop-QR.png" width="492" height="492"></div>
+      <button class="close" aria-label="Fechar">×</button>
+      <div id="bigCode"><img alt="QR · Jingle Tree" src="Workshop-QR.png" width="492" height="492"></div>
       <div class="hint">
-        <h2 id="shareTitle">Scan to play</h2>
-        <p>Open the link on your phone, then turn it sideways. You can use any six-marker Workshop mat.</p>
+        <h2 id="shareTitle" data-en="Scan to play">Leia para jogar</h2>
+        <p data-en="Point your phone’s camera at this code and open the link.">Aponte a câmera do celular para este código e abra o link.</p>
         <a id="sharedLink" href="https://tiagoaoa.github.io/santas-workshop/">https://tiagoaoa.github.io/santas-workshop/</a>
       </div>
     </form>

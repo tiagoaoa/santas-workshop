@@ -1,93 +1,166 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#082b27">
-  <meta name="description" content="Run Santa’s workshop or explore ten musical ornaments in a Christmas tree on your table.">
-  <title>Santa’s Workshop · Jingle Tree</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06332c">
+  <meta name="description" content="Jingle Tree · Explore uma árvore de Natal musical. Discover ten musical Christmas ornaments by pointing or tapping.">
+  <title>Jingle Tree</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="art/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <main id="stage">
-    <canvas id="game" aria-label="Santa’s Workshop and Jingle Tree" tabindex="-1"></canvas>
-    <div id="controls" role="group" aria-label="Game controls"></div>
-    <div id="progress" class="sr" role="status" aria-live="polite"></div>
-    <button type="button" id="offline" hidden aria-haspopup="dialog">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path class="save" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
-        <path class="check" d="m4 12 5 5L20 6"/>
-      </svg>
-      <span>Save offline</span>
-    </button>
-    <div id="xrPrompt" hidden role="status">
-      <span class="eyebrow">TABLETOP PLAY</span>
-      <strong id="xrHint"></strong>
-      <button type="button" id="leaveXR">Return home</button>
+<body data-view="language">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="touch" viewBox="0 0 24 24"><path d="M6 8a5 5 0 1 1 10 0M11 14V7a1.6 1.6 0 0 1 3.2 0v4l5 1.4c1.1.4 1.8 1.2 1.6 2.5l-.8 5a2 2 0 0 1-2 1.7h-6.7L5 15.3c-1.4-1.4.2-3.3 1.9-2.5l4.1 2.1"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="m6 9 4 4-4 4m4-4C-3 12 1 6 12 6c13 0 13 8 2 8M3 20l2 1m15-1-2 1m-8 0h3"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1" d="m12 1 3.5 6.85L23 9l-5.5 5.45L18.8 22 12 18.4 5.2 22l1.3-7.55L1 9l7.5-1.15Z"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.2 3.2 0 1 1 4.8 2.8q-1.6.8-1.6 2.6M12 17.5v.1"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6ZM18.5 10.5h.1"/></symbol>
+  <symbol id="smaller" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.2 7"/></symbol>
+  <symbol id="listen" viewBox="0 0 24 24"><path d="M10 3a6 6 0 0 1 5 9l2 3h-3v3a2 2 0 0 1-2 2H9v2M6 21v-5a8 8 0 0 1-3-6 7 7 0 0 1 7-7m8 4q2 2 0 4m3-6q3 4 0 8"/></symbol>
+  <symbol id="sprig" viewBox="0 0 72 36">
+    <path d="M3 22Q35 9 69 22M13 18 6 10m16 6L14 6m20 9L25 3m20 13L39 6m16 12-2-7M22 16 10 26m24-11L21 29m24-13L35 30m21-12-9 11m18-8-5 6"/>
+    <g stroke="none" fill="#f67563"><circle cx="23" cy="17" r="3.6"/><circle cx="30" cy="13" r="3"/><circle cx="30" cy="21" r="3.2"/></g>
+  </symbol>
+</svg>
+<main id="stage">
+  <canvas id="game" width="1" height="1" aria-hidden="true"></canvas>
+  <section id="language" class="page" aria-labelledby="brand">
+    <div class="hero" aria-hidden="true">
+      <img src="art/evergreen.webp" fetchpriority="high" alt="" width="1254" height="1254">
+      <i class="shine"></i>
     </div>
-  </main>
-  <div id="insets" aria-hidden="true"></div>
-  <section id="welcome" class="cover" aria-live="polite">
-    <img src="icon.svg" width="82" height="82" alt="">
-    <span class="eyebrow">NORTH POLE &nbsp; ✦ &nbsp; PARCEL DEPOT</span>
-    <h1>Santa’s Workshop</h1>
-    <span class="rule" aria-hidden="true">✦</span>
-    <p id="status">Opening the workshop…</p>
-    <progress max="8" value="0" id="meter" aria-label="Loading"></progress>
-    <button id="retry" hidden>Reload</button>
-    <noscript>Enable JavaScript to play this game.</noscript>
+    <div class="choices">
+      <h1 id="brand" lang="en-GB" tabindex="-1"><svg aria-hidden="true"><use href="#sprig"/></svg>Jingle Tree<svg aria-hidden="true"><use href="#sprig"/></svg></h1>
+      <div class="choose-text">
+        <p lang="pt-BR">Escolha seu idioma</p>
+        <p lang="en-GB">Choose your language</p>
+      </div>
+      <div class="flags">
+        <button id="portuguese" class="paper" lang="pt-BR"><img src="art/br.svg" alt="" width="52" height="39">Português<svg aria-hidden="true"><use href="#next"/></svg></button>
+        <button id="english" class="paper" lang="en-GB"><img src="art/gb.svg" alt="" width="52" height="39">English<svg aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <noscript>Ative o JavaScript para jogar. Please enable JavaScript to play.</noscript>
   </section>
-  <section id="rotate" class="cover">
-    <span class="eyebrow">SANTA’S WORKSHOP</span>
-    <div id="phone" aria-hidden="true">✦</div>
-    <h1>Turn your phone</h1>
-    <p>Hold it sideways to play both games.</p>
-    <span class="rule" aria-hidden="true">✦</span>
-    <p>For camera play, lay the mat flat.<br>Or choose touch practice without a printout.</p>
-    <a class="link" href="print.html">Get the QR mat</a>
+
+  <section id="start" class="page" aria-labelledby="startTitle" hidden>
+    <header class="bar">
+      <button class="quiet" id="languages"><svg aria-hidden="true"><use href="#back"/></svg><span data-word="language"></span></button>
+      <button class="quiet voice" id="hearStart" hidden><svg aria-hidden="true"><use href="#listen"/></svg><span data-word="hear"></span></button>
+    </header>
+    <div class="intro">
+      <div class="sheet">
+        <img src="mat.webp" width="400" height="283" alt="" data-alt="paperAlt">
+      </div>
+      <div class="setup">
+        <h2 id="startTitle" data-word="startTitle" tabindex="-1"></h2>
+        <p data-word="setup"></p>
+        <p class="permission" data-word="allow"></p>
+        <div id="loading" hidden role="status">
+          <span id="loadLabel" data-word="loading"></span>
+          <progress id="meter" max="4" value="0" aria-labelledby="loadLabel"></progress>
+          <button class="paper" id="retry" data-word="reload" hidden></button>
+        </div>
+        <div id="playOptions">
+          <button class="primary" id="useCamera"><svg aria-hidden="true"><use href="#camera"/></svg><span data-word="camera"></span></button>
+          <button class="outline" id="playTouch"><svg aria-hidden="true"><use href="#touch"/></svg><span><span data-word="touch"></span><small data-word="noSheet"></small></span></button>
+        </div>
+        <a href="print.html" class="plain" id="printSheet"><svg aria-hidden="true"><use href="#print"/></svg><span data-word="print"></span></a>
+      </div>
+    </div>
   </section>
+
+  <section id="play" aria-label="Jingle Tree" hidden>
+    <header id="tools" class="bar">
+      <button class="glass round" id="leave" data-label="leave"><svg aria-hidden="true"><use href="#back"/></svg></button>
+      <div id="score" class="glass" role="img"><svg aria-hidden="true"><use href="#star"/></svg><span id="count"></span></div>
+      <button class="glass round" id="audio" data-label="sound"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+      <button class="glass" id="helpButton"><svg aria-hidden="true"><use href="#help"/></svg><span data-word="help"></span></button>
+    </header>
+    <div id="scan" hidden>
+      <div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="message">
+        <h2 id="scanTitle" tabindex="-1"></h2>
+        <p id="scanHint"></p>
+        <button class="paper" id="skipCamera" data-word="touch"></button>
+      </div>
+    </div>
+    <div id="toys" role="group" data-label="toys"></div>
+    <div id="hand" hidden aria-hidden="true"><i></i></div>
+    <div id="feedback" role="status" aria-atomic="true" class="sr"></div>
+    <div id="coach">
+      <div class="message" id="directions">
+        <button id="hintExample" hidden aria-haspopup="dialog">
+          <img src="art/point.webp" width="99" height="70" alt="">
+          <span data-word="example"></span>
+        </button>
+        <svg aria-hidden="true"><use href="#touch"/></svg>
+        <div><strong id="try"></strong><p id="detail"></p></div>
+      </div>
+      <div id="actions">
+        <button class="glass" id="fit" hidden><svg aria-hidden="true"><use href="#smaller"/></svg><span data-word="fit"></span></button>
+        <button class="paper" id="turnTree"><svg aria-hidden="true"><use href="#turn"/></svg><span data-word="turn"></span></button>
+        <button class="paper" id="again" hidden><svg aria-hidden="true"><use href="#repeat"/></svg><span data-word="again"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="panel" aria-labelledby="helpTitle">
+    <div class="popup">
+      <div class="bar">
+        <button class="quiet" id="resume"><svg aria-hidden="true"><use href="#back"/></svg><span data-word="close"></span></button>
+        <button class="quiet voice" id="hearHelp" hidden><svg aria-hidden="true"><use href="#listen"/></svg><span data-word="hear"></span></button>
+      </div>
+      <div class="help-layout">
+        <div class="film" id="demo">
+          <video id="point" playsinline muted poster="art/point.webp" preload="none" data-label="film"><source src="art/point.mp4" type="video/mp4"></video>
+          <button id="example" class="glass"><svg aria-hidden="true"><use href="#repeat"/></svg><span data-word="example"></span></button>
+        </div>
+        <div class="guide">
+          <h2 id="helpTitle" tabindex="-1"></h2>
+          <p id="helpOne"></p><p id="helpTwo"></p><p id="helpThree"></p>
+          <button class="primary" id="continue" data-word="resume"></button>
+        </div>
+      </div>
+      <div class="help-options">
+        <button id="changeMode" class="outline"></button>
+        <button id="moveTree" class="outline" data-word="rescan"></button>
+        <button id="switch" class="plain"></button>
+        <button id="offline" class="plain" hidden><span></span></button>
+      </div>
+      <p id="privacy" class="fine" data-word="privacy"></p>
+    </div>
+  </dialog>
   <dialog id="download" aria-labelledby="offlineTitle">
-    <form method="dialog">
-      <button class="close" aria-label="Close download">×</button>
-      <span class="eyebrow">SANTA’S WORKSHOP</span>
+    <div class="popup guide">
       <h2 id="offlineTitle"></h2>
       <p id="offlineCopy"></p>
       <p id="offlineStatus" role="status"></p>
-      <div class="actions">
-        <button type="button" id="saveGame" class="primary">Save for offline play</button>
-        <button>Back to game</button>
-      </div>
-    </form>
+      <button id="saveGame" class="outline"></button>
+      <form method="dialog"><button class="plain" data-word="close"></button></form>
+    </div>
   </dialog>
-  <dialog id="choose" aria-labelledby="cameraTitle">
-    <form method="dialog">
-      <button class="close" aria-label="Cancel">×</button>
-      <span class="eyebrow">TABLETOP PLAY</span>
-      <h2 id="cameraTitle">How will you play?</h2>
-      <div class="paths">
-        <button id="immersive" type="button"><strong>Walk around in AR</strong><span>Place once. Move closer and tilt up to explore. Uses Google Play Services for AR.</span></button>
-        <button id="ordinary" type="button"><strong>Keep the mat in view</strong><span>Play with just the rear camera. Keep the printed squares in the picture.</span></button>
-      </div>
-      <p>Your hand and the printout are recognized on this device.</p>
-    </form>
+  <dialog id="problem" aria-labelledby="problemTitle">
+    <div class="popup guide">
+      <h2 id="problemTitle" data-word="unavailable"></h2>
+      <p id="reason"></p>
+      <p data-word="canTouch"></p>
+      <button class="primary" id="fallback" data-word="touch"></button>
+      <button class="outline" id="tryCamera" data-word="retryCamera"></button>
+      <button class="plain" id="goBack" data-word="leave"></button>
+    </div>
   </dialog>
-  <dialog id="info" aria-labelledby="infoTitle">
-    <form method="dialog">
-      <button class="close" aria-label="Close">×</button>
-      <span class="eyebrow">SANTA’S WORKSHOP</span>
-      <h2 id="infoTitle">Playing with the camera</h2>
-      <p>Print the mat at 100% scale. Leave all six squares visible while you place the tree or workshop.</p>
-      <p class="links"><a href="print.html">Print a mat with a QR code</a></p>
-      <p>The game processes the mat and your hand on this device. It doesn’t save or upload the camera feed. For camera permission, open this site’s settings in your browser and allow the camera. You can also play both games in touch practice.</p>
-      <p>On supported Android devices, immersive AR uses Google Play Services for AR to track camera motion. Read <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.</p>
-      <details><summary>Credits and licenses</summary>
-        <p>Polar Fanfare by the Jingle Tree project (2026), <a href="licenses/Polar-Fanfare.txt">CC BY-SA 4.0</a>. <a href="sound/14.wav" download="Polar-Fanfare.wav">Get the recording</a>.</p>
-        <p class="links"><a href="licenses/MediaPipe.txt">MediaPipe</a><a href="licenses/Roboto.txt">Roboto</a><a href="licenses/Noto.txt">Noto</a></p>
-      </details>
-      <button class="primary">Back to the game</button>
-    </form>
-  </dialog>
-  <script type="module" src="./main.js"></script>
+  <div id="insets" aria-hidden="true"></div>
+</main>
+<script type="module" src="main.js"></script>
 </body>
 </html>

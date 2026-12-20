@@ -21,7 +21,9 @@ export class Tracking {
     }
     update(flags) {
         const active = !!(flags & 131072 /* Flag.Detect */);
-        if (active && !this.hands && !this.handFailed) {
+        // Fetch the pointing model while the player lines up the paper.
+        // Scoring and hand analysis only start after the tree is placed.
+        if ((active || this.canvas.dataset.tracking) && !this.hands && !this.handFailed) {
             const fallback = () => {
                 this.handFailed = true;
                 this.e._cameraProblem(6 /* Problem.Model */);

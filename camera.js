@@ -120,8 +120,9 @@ export class VideoCamera {
             this.reset();
             const a = x / w, b = y / h;
             this.uv.set([a, 1 - b, 1 - a, 1 - b, a, b, 1 - a, b]);
-            this.reader.canvas.width = Math.min(848, Math.round(width));
-            this.reader.canvas.height = Math.round(this.reader.canvas.width / aspect);
+            const scale = Math.min(1, (aspect < 1 ? 1056 : 848) / Math.max(width, height));
+            this.reader.canvas.width = Math.round(width * scale);
+            this.reader.canvas.height = Math.round(height * scale);
         }
         const now = performance.now();
         const serial = this.callback === undefined ? v.currentTime : this.presented;

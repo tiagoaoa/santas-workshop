@@ -8,7 +8,7 @@ export class Sound {
     latest = new Map();
     flags = 0;
     warmed = false;
-    primed = new Set();
+    primed = false;
     active = true;
     generation = 0;
     levels = new Float32Array(20);
@@ -64,8 +64,6 @@ export class Sound {
         source.start();
     }
     volume(id, channel) {
-        if (id === 8)
-            return .24;
         const first = (id - 11) * 2;
         if (id >= 11 && id <= 20 && this.levels[first] + this.levels[first + 1] > 0)
             return .57 * this.levels[first + channel];
@@ -92,14 +90,10 @@ export class Sound {
             this.stop();
         if (!(flags & 65536 /* Flag.Sound */))
             return;
-        // Warm just the chosen game's cues. First-time discoveries should
-        // start in sync even if the connection has a long round trip.
-        const game = flags & 524288 /* Flag.Tree */ ? 'tree' : 'factory';
-        if (!this.primed.has(game) && [2 /* Page.Guide */, 5 /* Page.Play */].includes(engine._pageId())) {
-            this.primed.add(game);
-            const [start, end] = game === 'tree' ? [11, 21] : [2, 9];
-            for (let i = start; i <= end; i++)
-                void this.clip(i);
+        if (!this.primed) {
+            this.primed = true;
+            for (let id = 10; id <= 21; id++)
+                void this.clip(id);
         }
         const hold = !!(flags & 2097152 /* Flag.Hold */);
         if (this.active === hold) {
@@ -111,13 +105,11 @@ export class Sound {
         }
         if (!this.active)
             return;
-        if (flags & 524288 /* Flag.Tree */) {
-            const start = engine._stereo() / 4;
-            this.levels.set(engine.HEAPF32.subarray(start, start + 20));
-            for (const [id, voice] of this.latest)
-                if (id >= 11 && id <= 20)
-                    voice.channels.forEach((c, i) => c.gain.setTargetAtTime(this.volume(id, i), this.context.currentTime, .016));
-        }
+        const start = engine._stereo() / 4;
+        this.levels.set(engine.HEAPF32.subarray(start, start + 20));
+        for (const [id, voice] of this.latest)
+            if (id >= 11 && id <= 20)
+                voice.channels.forEach((c, i) => c.gain.setTargetAtTime(this.volume(id, i), this.context.currentTime, .016));
         const id = (flags >> 8) & 255;
         if (id)
             void this.play(id);

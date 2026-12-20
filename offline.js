@@ -1,3 +1,4 @@
+import { t } from './words.js';
 // An explicit local download lets a player unplug the phone and walk around
 // the tree. Leave HTTP caching alone until the player asks for this copy.
 export async function offlineControls() {
@@ -13,7 +14,6 @@ export async function offlineControls() {
     const worker = new URL('sw.js', location.href).href;
     const scope = new URL('./', location.href).href;
     const prefix = 'augr-offline:' + scope + '|';
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
     const sw = navigator.serviceWorker;
     let registration = await sw.getRegistration(scope);
     if (registration && registration.scope !== scope)
@@ -34,32 +34,34 @@ export async function offlineControls() {
     let ready = await installed();
     function describe() {
         button.dataset.saved = String(ready);
-        label.textContent = ready ? 'Saved offline' : 'Save offline';
-        heading.textContent = ready ? 'Ready to play offline' : 'Take the game with you';
-        copy.textContent = ready ?
-            (local ? 'You can unplug the USB cable now. ' : '') + 'Use this browser and the same link to play again. Clearing site data will remove the download.' :
-            'Save both games, sounds, hand controls and printable mats in this browser. The download takes about 12 MB. Camera images stay out of the download.';
-        action.textContent = ready ? 'Remove download' : 'Save for offline play';
+        label.textContent = t(ready ? 'saved' : 'offline');
+        heading.textContent = t(ready ? 'readyOffline' : 'saveOffline');
+        copy.textContent = t(ready ? 'offlineSaved' : 'offlineCopy');
+        action.textContent = t(ready ? 'remove' : 'offline');
         action.classList.toggle('primary', !ready);
     }
     describe();
     button.hidden = false;
-    button.addEventListener('click', () => dialog.showModal());
+    window.addEventListener('languagechange', describe);
+    button.addEventListener('click', () => {
+        note.textContent = '';
+        dialog.showModal();
+    });
     action.addEventListener('click', async () => {
         action.disabled = true;
         try {
             if (ready) {
-                note.textContent = 'Removing the saved copy…';
+                note.textContent = t('removing');
                 await registration.unregister();
                 for (const key of await caches.keys())
                     if (key.startsWith(prefix))
                         await caches.delete(key);
                 registration = undefined;
                 ready = false;
-                note.textContent = 'Download removed. Reconnect before reloading the page.';
+                note.textContent = t('removed');
             }
             else {
-                note.textContent = 'Saving the two games… Keep this tab connected.';
+                note.textContent = t('saving');
                 registration = await sw.register(worker, { scope, updateViaCache: 'none' });
                 const installing = registration.installing ?? registration.waiting ?? registration.active;
                 if (!installing || installing.scriptURL !== worker)
@@ -77,13 +79,12 @@ export async function offlineControls() {
                 ready = await installed();
                 if (!ready)
                     throw Error('Offline copy is incomplete');
-                note.textContent = 'Both games are saved on this device.';
+                note.textContent = t('downloaded');
             }
             describe();
         }
         catch {
-            note.textContent = ready ? 'Couldn’t remove the download. Try again.' :
-                'Download incomplete. Check your connection and free space, then try again.';
+            note.textContent = t(ready ? 'removeError' : 'saveError');
         }
         finally {
             action.disabled = false;
