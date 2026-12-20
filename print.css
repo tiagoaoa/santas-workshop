@@ -5,7 +5,8 @@ nav,footer,.downloads,section{display:flex;align-items:center;justify-content:sp
 nav a span:first-child{font-size:1.5rem;color:var(--gold)}
 section{gap:6%;margin:7vh 0}
 .art{text-align:center;width:44%;flex:none}
-.mat{display:block;width:100%;border-radius:3px;box-shadow:0 16px 22px #001f1788;transform:rotate(-4deg)}
+.mat{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 16px 22px #001f1788;transform:rotate(-4deg)}
+#watchPrint{display:flex;width:fit-content;margin:0 auto 14px}
 #expand{margin:6% auto 0}
 .copy{font-size:1.15rem}
 h1{font-size:clamp(2rem,4.4vw,3.45rem);color:#ffedc9}
@@ -43,9 +44,8 @@ footer a,#sharedLink{word-break:break-word;overflow-wrap:anywhere;font-size:1rem
  #share h2{font-size:1.5rem}
 }
 @media print{
- @page{size:landscape;margin:0}
- body,main{padding:0;background:white}
- .art,.mat{position:absolute;inset:0;margin:auto;box-shadow:none;transform:none}
- .art{width:297mm;height:210mm}
- nav,ol,footer,.copy,#expand,#share{display:none}
+ @page{size:A4 landscape;margin:0}
+ html,body,main,section,.art{display:block;position:static;max-width:none;min-height:0;margin:0;padding:0;background:white;overflow:visible}
+ .art,.mat{width:297mm;height:210mm;box-shadow:none;transform:none;border-radius:0}
+ nav,ol,footer,.copy,#expand,#share,#watchPrint,#instructions{display:none}
 }

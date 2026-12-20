@@ -22,6 +22,7 @@
   <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
   <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
   <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.2 3.2 0 1 1 4.8 2.8q-1.6.8-1.6 2.6M12 17.5v.1"/></symbol>
+  <symbol id="movie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z" fill="currentColor" stroke-width="1.3"/></symbol>
   <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6ZM18.5 10.5h.1"/></symbol>
   <symbol id="smaller" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></symbol>
   <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.2 7"/></symbol>
@@ -59,7 +60,7 @@
     </header>
     <div class="intro">
       <div class="sheet">
-        <img src="mat.webp" width="400" height="283" alt="" data-alt="paperAlt">
+        <img id="sheetPreview" width="400" height="283" alt="" data-alt="paperAlt">
       </div>
       <div class="setup">
         <h2 id="startTitle" data-word="startTitle" tabindex="-1"></h2>
@@ -74,7 +75,10 @@
           <button class="primary" id="useCamera"><svg aria-hidden="true"><use href="#camera"/></svg><span data-word="camera"></span></button>
           <button class="outline" id="playTouch"><svg aria-hidden="true"><use href="#touch"/></svg><span><span data-word="touch"></span><small data-word="noSheet"></small></span></button>
         </div>
-        <a href="print.html" class="plain" id="printSheet"><svg aria-hidden="true"><use href="#print"/></svg><span data-word="print"></span></a>
+        <div class="setup-links">
+          <a href="Workshop-instructions.mp4" class="plain" id="watchStart" data-instructions aria-haspopup="dialog"><svg aria-hidden="true"><use href="#movie"/></svg><span data-word="instructions"></span></a>
+          <a href="print.html" class="plain" id="printSheet"><svg aria-hidden="true"><use href="#print"/></svg><span data-word="print"></span><span data-word="shortPrint"></span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -132,6 +136,7 @@
         </div>
       </div>
       <div class="help-options">
+        <a href="Workshop-instructions.mp4" class="plain" id="watchHelp" data-instructions aria-haspopup="dialog"><svg aria-hidden="true"><use href="#movie"/></svg><span data-word="instructions"></span></a>
         <button id="changeMode" class="outline"></button>
         <button id="moveTree" class="outline" data-word="rescan"></button>
         <button id="switch" class="plain"></button>

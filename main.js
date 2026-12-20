@@ -5,7 +5,8 @@ import { offlineControls } from './offline.js';
 import { VideoCamera } from './camera.js';
 import { failure } from './tracking.js';
 import { Immersive, supportsXR } from './xr.js';
-import { language, t, translate } from './words.js';
+import { a4Sheet, language, t, translate } from './words.js';
+import { instructions } from './instructions.js';
 const canvas = el('game');
 const meter = el('meter');
 const panel = el('panel');
@@ -73,6 +74,9 @@ function startStatus() {
 function setLanguage(locale) {
     stopSpeech();
     translate(locale);
+    el('sheetPreview').src = a4Sheet(locale).image;
+    // Keep the explicit choice even when this browser blocks local storage.
+    el('printSheet').href = 'print.html#' + locale;
     el('switch').lang = locale === 'pt-BR' ? 'en-GB' : 'pt-BR';
     write(el('switch'), locale === 'pt-BR' ? 'English' : 'Português');
     startStatus();
@@ -107,6 +111,11 @@ el('hearStart').hidden = el('hearHelp').hidden = !listen;
 el('stage').addEventListener('beforexrselect', e => e.preventDefault());
 void supportsXR().then(available => { immersiveAvailable = available; });
 void offlineControls().catch(() => { });
+instructions(el('stage'), () => {
+    stopSpeech();
+    demo.pause();
+    return enabled;
+});
 function game(e) {
     let source;
     let mode;

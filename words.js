@@ -9,6 +9,8 @@ export const words = {
     camera: ['Usar a câmera', 'Use camera'],
     touch: ['Brincar sem câmera', 'Play without camera'],
     print: ['Imprimir a folha', 'Print the sheet'],
+    shortPrint: ['Imprimir', 'Print'],
+    instructions: ['Instruções', 'Instructions'],
     paperAlt: ['Folha do jogo com seis quadrados pretos', 'Game sheet with six black squares'],
     loading: ['Preparando a árvore…', 'Getting the tree ready…'],
     failed: ['Não foi possível abrir a árvore. Verifique a conexão e tente novamente em um navegador atualizado.', 'The tree couldn’t open. Check your connection and try again in an up-to-date browser.'],
@@ -84,7 +86,7 @@ export const words = {
     readyOffline: ['Tudo pronto!', 'Ready to play offline'],
     saveOffline: ['Jogue sem internet', 'Play offline'],
     offlineSaved: ['Abra este mesmo link neste navegador para jogar de novo. Limpar os dados do site apaga a cópia.', 'Open this link in the same browser to play again. Clearing site data removes the copy.'],
-    offlineCopy: ['Guarde a árvore, os sons e a folha neste navegador. O jogo ocupa cerca de 10 MB.', 'Save the tree, sounds and sheet in this browser. The game uses about 10 MB.'],
+    offlineCopy: ['Guarde o jogo, o vídeo e a folha neste navegador. A cópia ocupa cerca de 24 MB.', 'Save the game, video and sheet in this browser. The download is about 24 MB.'],
     remove: ['Apagar a cópia', 'Remove download'],
     removing: ['Apagando…', 'Removing the saved copy…'],
     removed: ['Cópia apagada. Reconecte-se antes de recarregar.', 'Copy removed. Connect to the internet before reloading.'],
@@ -105,6 +107,9 @@ const events = [
 ];
 let current = 'pt-BR';
 export const language = () => current;
+export const a4Sheet = (locale) => locale === 'pt-BR'
+    ? { pdf: 'Workshop-A4-pt-BR.pdf', image: 'mat-pt-BR.webp' }
+    : { pdf: 'Workshop-A4.pdf', image: 'mat.webp' };
 const index = () => current === 'pt-BR' ? 0 : 1;
 export const t = (key, value) => words[key][index()].replace('{}', String(value));
 export const label = (slot) => names[slot][index()].split(' ').slice(1).join(' ');
