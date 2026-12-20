@@ -4,7 +4,6 @@ nav,footer,.downloads,nav a {display:flex;align-items:center}
 nav,footer {justify-content:space-between}
 nav a {color:#ffebc5; text-decoration:none; gap:10px; font-weight:620}
 nav a:first-child {font:normal 23px Georgia,serif}
-nav span {font-size:20px}
 section {display:flex; justify-content:space-between; align-items:center; flex-direction:row-reverse; gap:6%; margin:clamp(50px,8vh,96px) 0}
 h1 {font-size:clamp(38px,5vw,67px); margin:12px 0 18px}
 p {max-width:36ch; line-height:1.6; font-size:clamp(15px,1.43vw,19px)}
@@ -12,6 +11,10 @@ p {max-width:36ch; line-height:1.6; font-size:clamp(15px,1.43vw,19px)}
 .mat {transform:rotate(5deg); box-shadow:0 28px 54px #020f10a8; position:relative; background:white;container-type:inline-size}
 .mat img {display:block;width:100%}
 #patch {position:absolute; background:white;left:25.42%; width:14.82%;height:24.29%; top:65.24%; color:#104739; text-align:center}
+#guide,#foot {position:absolute;width:52.52%;left:23.74%;color:#0a403d;font:1.27cqw/1.4 Arial,sans-serif;text-align:center;background:white}
+#guide {top:50%;height:11.43%;display:flex;justify-content:space-evenly;flex-direction:column}
+#guide b {color:#b0261c;font-size:1.17cqw}
+#foot {bottom:5.5%;left:8%;width:84%;font-size:1.13cqw;font-weight:bold;white-space:nowrap}
 #qr {width:86.36%;margin:4.54% auto}
 #qr svg {width:100%;display:block}
 #scan {display:block;font:bold 1.12cqw system-ui,sans-serif}
@@ -32,4 +35,22 @@ footer {margin:24px 0 8px;color:#f3daaa}footer a {text-decoration:none}
   .downloads a {padding:.8em .9em;font-size:16px;flex:auto; white-space:nowrap}
   nav a:first-child {font-size:19px}
   nav a {font-size:14px}
+}
+
+#expand {display:flex;align-items:center;justify-content:center;gap:9px;position:relative;margin:9% auto 0;background:transparent;border:none;font-size:16px;padding:12px}
+#expand:hover {text-decoration:underline;text-underline-offset:4px}
+#share {max-height:96dvh;text-align:center;max-width:min(94vw,460px)}
+#share form {padding:44px 22px 22px}
+#share h2 {margin:14px auto 6px}
+#share p {font-size:16px;max-width:34ch;margin:.5em auto}
+#sharedLink {overflow-wrap:anywhere;font-size:14px}
+#bigCode {width:min(70vw,48dvh,340px);margin:auto;background:white;border-radius:10px}
+#bigCode svg {display:block;width:100%;border-radius:10px}
+@media (orientation:landscape) and (max-height:610px) {
+  #share {max-width:min(96vw,810px)}
+  #share form {display:flex;align-items:center;gap:20px;padding:18px 34px 18px 18px}
+  #bigCode {width:min(76dvh,41vw);flex:none}
+  .hint {min-width:0}
+  #share h2 {font-size:26px}
+  #share p {font-size:15px}
 }

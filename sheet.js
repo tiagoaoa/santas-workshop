@@ -20,6 +20,9 @@ export async function codeFor(raw) {
     qr.make();
     return { qr, link, local };
 }
+export const instructions = (local) => local ?
+    'Connect by USB, scan below and turn your phone sideways.' :
+    'Scan below, turn your phone sideways and allow the camera.';
 export async function matWithCode(base, raw) {
     const { qr, link, local } = await codeFor(raw);
     const modulePath = './pdf-lib.mjs';
@@ -63,8 +66,7 @@ export async function matWithCode(base, raw) {
     for (const sign of [-1, 1])
         page.drawLine({ start: { x: x + sign * 34 * mm, y: y - 6.5 * mm },
             end: { x: x + sign * 52 * mm, y: y - 6.5 * mm }, thickness: .7, color: gold });
-    center(local ? 'Connect by USB, scan below and turn your phone sideways.' :
-        'Scan below, turn your phone sideways and allow the camera.', -17.1, 11, regular);
+    center(instructions(local), -17.1, 11, regular);
     if (font.widthOfTextAtSize(link, 10) < width - 48 * mm)
         center(link, -90, 10);
     doc.setTitle('Santa’s Workshop and Jingle Tree');

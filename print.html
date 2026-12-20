@@ -11,10 +11,21 @@
 </head>
 <body>
   <main class="paper">
-    <nav><a href="./" aria-label="Back to the game"><img src="icon.svg" alt="" width="38" height="38">Santa’s Workshop</a><a href="./">Play now <span aria-hidden="true">→</span></a></nav>
+    <nav><a href="./" aria-label="Back to the game"><img src="icon.svg" alt="" width="38" height="38">Santa’s Workshop</a><a href="./">Play now</a></nav>
     <section>
       <div class="art">
-        <div class="mat"><img src="mat.webp" alt="Christmas play mat with the six camera markers"><div id="patch"><div id="qr"></div><span id="scan">SCAN TO PLAY</span></div></div>
+        <div class="mat">
+          <img src="mat.webp" alt="Christmas play mat with the six camera markers">
+          <div id="guide" aria-hidden="true"><b>GIFT FACTORY &nbsp; / &nbsp; JINGLE TREE</b><span></span></div>
+          <div id="patch"><div id="qr"></div><span id="scan">SCAN TO PLAY</span></div>
+          <div id="foot" aria-hidden="true"></div>
+        </div>
+        <button id="expand" type="button" aria-haspopup="dialog" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M7 2H2v5m11-5h5v5M2 13v5h5m11-5v5h-5M7 7h6v6H7z"/>
+          </svg>
+          Show large QR code
+        </button>
       </div>
       <div>
         <span class="eyebrow">NORTH POLE &nbsp; ✦ &nbsp; PARCEL DEPOT</span>
@@ -35,6 +46,17 @@
     </ol>
     <footer><a href="./">Back to the game</a><a href="licenses/print.txt">Print credits</a></footer>
   </main>
+  <dialog id="share" aria-labelledby="shareTitle">
+    <form method="dialog">
+      <button class="close" aria-label="Close QR code">×</button>
+      <div id="bigCode" role="img" aria-label="QR code linking to the game"></div>
+      <div class="hint">
+        <h2 id="shareTitle">Scan to play</h2>
+        <p>Open the link on your phone, then turn it sideways. You can use any six-marker Workshop mat.</p>
+        <a id="sharedLink" href="./"></a>
+      </div>
+    </form>
+  </dialog>
   <script type="module" src="print.js"></script>
 </body>
 </html>
