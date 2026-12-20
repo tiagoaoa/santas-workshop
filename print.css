@@ -1,0 +1,35 @@
+body { overflow:auto; background:radial-gradient(ellipse at 65% 22%,#20513e,transparent 62%),linear-gradient(140deg,#10392e,#041916 88%); min-height:100dvh; user-select:text }
+.paper { max-width:1190px; padding:max(24px,env(safe-area-inset-top)) max(5.5%,env(safe-area-inset-right)) 32px max(5.5%,env(safe-area-inset-left)); margin:auto }
+nav,footer,.downloads,nav a {display:flex;align-items:center}
+nav,footer {justify-content:space-between}
+nav a {color:#ffebc5; text-decoration:none; gap:10px; font-weight:620}
+nav a:first-child {font:normal 23px Georgia,serif}
+nav span {font-size:20px}
+section {display:flex; justify-content:space-between; align-items:center; flex-direction:row-reverse; gap:6%; margin:clamp(50px,8vh,96px) 0}
+h1 {font-size:clamp(38px,5vw,67px); margin:12px 0 18px}
+p {max-width:36ch; line-height:1.6; font-size:clamp(15px,1.43vw,19px)}
+.art {flex:0 0 47%; width:47%; max-width:540px; position:relative}
+.mat {transform:rotate(5deg); box-shadow:0 28px 54px #020f10a8; position:relative; background:white;container-type:inline-size}
+.mat img {display:block;width:100%}
+#patch {position:absolute; background:white;left:25.42%; width:14.82%;height:24.29%; top:65.24%; color:#104739; text-align:center}
+#qr {width:86.36%;margin:4.54% auto}
+#qr svg {width:100%;display:block}
+#scan {display:block;font:bold 1.12cqw system-ui,sans-serif}
+.downloads {gap:12px; margin:25px 0 16px}
+.downloads a {text-decoration:none; display:flex;align-items:center;justify-content:center;gap:10px; margin:0; border:1px solid #dbb779; border-radius:11px; font-weight:710; font-size:17px; padding:.85em 1.25em}
+small {font-size:11px;letter-spacing:.04em;opacity:.8}
+#caption,#address,footer {font-size:14px}
+#address {color:#f6d49d;overflow-wrap:anywhere;margin-top:0}
+ol {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ffd8993f;padding:26px 0 30px; gap:5%;list-style:none;counter-reset:steps}
+li {line-height:1.55; font-size:15px; color:#c4d9ca; padding-left:40px; position:relative}
+li b {display:block; color:#ffe9c0; font-size:17px; padding-bottom:3px}
+li::before {counter-increment:steps;content:counter(steps);position:absolute;left:0;top:0;border:1px solid #dfb573; border-radius:50%; width:25px;line-height:25px;text-align:center;color:#ffdca2}
+footer {margin:24px 0 8px;color:#f3daaa}footer a {text-decoration:none}
+@media(max-width:750px) {
+  section {flex-direction:column; gap:42px;margin:42px 0 26px}
+  .art {width:78%;max-width:350px}
+  ol {display:flex;flex-direction:column;gap:22px}
+  .downloads a {padding:.8em .9em;font-size:16px;flex:auto; white-space:nowrap}
+  nav a:first-child {font-size:19px}
+  nav a {font-size:14px}
+}

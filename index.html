@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#082b27">
+  <meta name="description" content="Run Santa’s workshop or explore ten musical ornaments in a Christmas tree on your table.">
+  <title>Santa’s Workshop · Jingle Tree</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game" aria-label="Santa’s Workshop and Jingle Tree" tabindex="-1"></canvas>
+    <div id="controls" role="group" aria-label="Game controls"></div>
+    <div id="progress" class="sr" role="status" aria-live="polite"></div>
+    <button type="button" id="offline" hidden aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="save" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        <path class="check" d="m4 12 5 5L20 6"/>
+      </svg>
+      <span>Save offline</span>
+    </button>
+    <div id="xrPrompt" hidden role="status">
+      <span class="eyebrow">TABLETOP PLAY</span>
+      <strong id="xrHint"></strong>
+      <button type="button" id="leaveXR">Return home</button>
+    </div>
+  </main>
+  <div id="insets" aria-hidden="true"></div>
+  <section id="welcome" class="cover" aria-live="polite">
+    <img src="icon.svg" width="82" height="82" alt="">
+    <span class="eyebrow">NORTH POLE &nbsp; ✦ &nbsp; PARCEL DEPOT</span>
+    <h1>Santa’s Workshop</h1>
+    <span class="rule" aria-hidden="true">✦</span>
+    <p id="status">Opening the workshop…</p>
+    <progress max="8" value="0" id="meter" aria-label="Loading"></progress>
+    <button id="retry" hidden>Reload</button>
+    <noscript>Enable JavaScript to play this game.</noscript>
+  </section>
+  <section id="rotate" class="cover">
+    <span class="eyebrow">SANTA’S WORKSHOP</span>
+    <div id="phone" aria-hidden="true">✦</div>
+    <h1>Turn your phone</h1>
+    <p>Hold it sideways to play both games.</p>
+    <span class="rule" aria-hidden="true">✦</span>
+    <p>For camera play, lay the mat flat.<br>Or choose touch practice without a printout.</p>
+    <a class="link" href="print.html">Get the QR mat</a>
+  </section>
+  <dialog id="download" aria-labelledby="offlineTitle">
+    <form method="dialog">
+      <button class="close" aria-label="Close download">×</button>
+      <span class="eyebrow">SANTA’S WORKSHOP</span>
+      <h2 id="offlineTitle"></h2>
+      <p id="offlineCopy"></p>
+      <p id="offlineStatus" role="status"></p>
+      <div class="actions">
+        <button type="button" id="saveGame" class="primary">Save for offline play</button>
+        <button>Back to game</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="choose" aria-labelledby="cameraTitle">
+    <form method="dialog">
+      <button class="close" aria-label="Cancel">×</button>
+      <span class="eyebrow">TABLETOP PLAY</span>
+      <h2 id="cameraTitle">How will you play?</h2>
+      <div class="paths">
+        <button id="immersive" type="button"><strong>Walk around in AR</strong><span>Place once. Move closer and tilt up to explore. Uses Google Play Services for AR.</span></button>
+        <button id="ordinary" type="button"><strong>Keep the mat in view</strong><span>Play with just the rear camera. Keep the printed squares in the picture.</span></button>
+      </div>
+      <p>Your hand and the printout are recognized on this device.</p>
+    </form>
+  </dialog>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <form method="dialog">
+      <button class="close" aria-label="Close">×</button>
+      <span class="eyebrow">SANTA’S WORKSHOP</span>
+      <h2 id="infoTitle">Playing with the camera</h2>
+      <p>Print the mat at 100% scale. Leave all six squares visible while you place the tree or workshop.</p>
+      <p class="links"><a href="print.html">Print a mat with a QR code</a></p>
+      <p>The game processes the mat and your hand on this device. It doesn’t save or upload the camera feed. For camera permission, open this site’s settings in your browser and allow the camera. You can also play both games in touch practice.</p>
+      <p>On supported Android devices, immersive AR uses Google Play Services for AR to track camera motion. Read <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.</p>
+      <details><summary>Credits and licenses</summary>
+        <p>Polar Fanfare by the Jingle Tree project (2026), <a href="licenses/Polar-Fanfare.txt">CC BY-SA 4.0</a>. <a href="sound/14.wav" download="Polar-Fanfare.wav">Get the recording</a>.</p>
+        <p class="links"><a href="licenses/MediaPipe.txt">MediaPipe</a><a href="licenses/Roboto.txt">Roboto</a><a href="licenses/Noto.txt">Noto</a></p>
+      </details>
+      <button class="primary">Back to the game</button>
+    </form>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

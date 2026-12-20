@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#082b27">
+  <title>Print a play mat · Santa’s Workshop</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <main class="paper">
+    <nav><a href="./" aria-label="Back to the game"><img src="icon.svg" alt="" width="38" height="38">Santa’s Workshop</a><a href="./">Play now <span aria-hidden="true">→</span></a></nav>
+    <section>
+      <div class="art">
+        <div class="mat"><img src="mat.webp" alt="Christmas play mat with the six camera markers"><div id="patch"><div id="qr"></div><span id="scan">SCAN TO PLAY</span></div></div>
+      </div>
+      <div>
+        <span class="eyebrow">NORTH POLE &nbsp; ✦ &nbsp; PARCEL DEPOT</span>
+        <h1>Print a play mat</h1>
+        <p>One sheet for both games. Scan the code with a phone, turn it sideways and allow the camera.</p>
+        <div class="downloads">
+          <a class="primary" href="mat-A4.pdf" id="a4" download="Workshop-A4.pdf">A4 <small>PDF</small></a>
+          <a href="mat-Letter.pdf" id="letter" download="Workshop-Letter.pdf">US Letter <small>PDF</small></a>
+        </div>
+        <p id="caption" role="status">Preparing your QR code…</p>
+        <p id="address"></p>
+      </div>
+    </section>
+    <ol>
+      <li><b>Print at 100%</b>Choose actual size. Check the line measures 40 mm.</li>
+      <li><b>Lay it flat</b>Keep the six black squares clear and the paper still.</li>
+      <li><b>Point and play</b>Find all ten ornaments or load twenty gifts into the sleigh.</li>
+    </ol>
+    <footer><a href="./">Back to the game</a><a href="licenses/print.txt">Print credits</a></footer>
+  </main>
+  <script type="module" src="print.js"></script>
+</body>
+</html>
