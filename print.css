@@ -8,20 +8,13 @@ section {display:flex; justify-content:space-between; align-items:center; flex-d
 h1 {font-size:clamp(38px,5vw,67px); margin:12px 0 18px}
 p {max-width:36ch; line-height:1.6; font-size:clamp(15px,1.43vw,19px)}
 .art {flex:0 0 47%; width:47%; max-width:540px; position:relative}
-.mat {transform:rotate(5deg); box-shadow:0 28px 54px #020f10a8; position:relative; background:white;container-type:inline-size}
+.mat {transform:rotate(5deg); box-shadow:0 28px 54px #020f10a8; position:relative; background:white}
 .mat img {display:block;width:100%}
-#patch {position:absolute; background:white;left:25.42%; width:14.82%;height:24.29%; top:65.24%; color:#104739; text-align:center}
-#guide,#foot {position:absolute;width:52.52%;left:23.74%;color:#0a403d;font:1.27cqw/1.4 Arial,sans-serif;text-align:center;background:white}
-#guide {top:50%;height:11.43%;display:flex;justify-content:space-evenly;flex-direction:column}
-#guide b {color:#b0261c;font-size:1.17cqw}
-#foot {bottom:5.5%;left:8%;width:84%;font-size:1.13cqw;font-weight:bold;white-space:nowrap}
-#qr {width:86.36%;margin:4.54% auto}
-#qr svg {width:100%;display:block}
-#scan {display:block;font:bold 1.12cqw system-ui,sans-serif}
 .downloads {gap:12px; margin:25px 0 16px}
 .downloads a {text-decoration:none; display:flex;align-items:center;justify-content:center;gap:10px; margin:0; border:1px solid #dbb779; border-radius:11px; font-weight:710; font-size:17px; padding:.85em 1.25em}
 small {font-size:11px;letter-spacing:.04em;opacity:.8}
-#caption,#address,footer {font-size:14px}
+#caption {font-size:16px}
+#address,footer {font-size:14px}
 #address {color:#f6d49d;overflow-wrap:anywhere;margin-top:0}
 ol {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ffd8993f;padding:26px 0 30px; gap:5%;list-style:none;counter-reset:steps}
 li {line-height:1.55; font-size:15px; color:#c4d9ca; padding-left:40px; position:relative}
@@ -45,7 +38,7 @@ footer {margin:24px 0 8px;color:#f3daaa}footer a {text-decoration:none}
 #share p {font-size:16px;max-width:34ch;margin:.5em auto}
 #sharedLink {overflow-wrap:anywhere;font-size:14px}
 #bigCode {width:min(70vw,48dvh,340px);margin:auto;background:white;border-radius:10px}
-#bigCode svg {display:block;width:100%;border-radius:10px}
+#bigCode img {display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated}
 @media (orientation:landscape) and (max-height:610px) {
   #share {max-width:min(96vw,810px)}
   #share form {display:flex;align-items:center;gap:20px;padding:18px 34px 18px 18px}

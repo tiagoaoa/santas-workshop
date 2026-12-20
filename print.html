@@ -15,10 +15,7 @@
     <section>
       <div class="art">
         <div class="mat">
-          <img src="mat.webp" alt="Christmas play mat with the six camera markers">
-          <div id="guide" aria-hidden="true"><b>GIFT FACTORY &nbsp; / &nbsp; JINGLE TREE</b><span></span></div>
-          <div id="patch"><div id="qr"></div><span id="scan">SCAN TO PLAY</span></div>
-          <div id="foot" aria-hidden="true"></div>
+          <img src="mat.webp" alt="Christmas play mat with the six camera markers and the online game QR code">
         </div>
         <button id="expand" type="button" aria-haspopup="dialog" hidden>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none">
@@ -32,11 +29,11 @@
         <h1>Print a play mat</h1>
         <p>One sheet for both games. Scan the code with a phone, turn it sideways and allow the camera.</p>
         <div class="downloads">
-          <a class="primary" href="mat-A4.pdf" id="a4" download="Workshop-A4.pdf">A4 <small>PDF</small></a>
-          <a href="mat-Letter.pdf" id="letter" download="Workshop-Letter.pdf">US Letter <small>PDF</small></a>
+          <a class="primary" href="Workshop-A4.pdf" id="a4" download="Workshop-A4.pdf">A4 <small>PDF</small></a>
+          <a href="Workshop-Letter.pdf" id="letter" download="Workshop-Letter.pdf">US Letter <small>PDF</small></a>
         </div>
-        <p id="caption" role="status">Preparing your QR code…</p>
-        <p id="address"></p>
+        <p id="caption">Already printed an older mat? <a href="Workshop-QR-label.pdf" id="label" download="Workshop-QR-label.pdf">Get a replacement QR label</a> to cover the old code.</p>
+        <p id="address"><a href="https://tiagoaoa.github.io/santas-workshop/">https://tiagoaoa.github.io/santas-workshop/</a></p>
       </div>
     </section>
     <ol>
@@ -49,11 +46,11 @@
   <dialog id="share" aria-labelledby="shareTitle">
     <form method="dialog">
       <button class="close" aria-label="Close QR code">×</button>
-      <div id="bigCode" role="img" aria-label="QR code linking to the game"></div>
+      <div id="bigCode"><img alt="Scan to play Santa’s Workshop on GitHub Pages" src="Workshop-QR.png" width="492" height="492"></div>
       <div class="hint">
         <h2 id="shareTitle">Scan to play</h2>
         <p>Open the link on your phone, then turn it sideways. You can use any six-marker Workshop mat.</p>
-        <a id="sharedLink" href="./"></a>
+        <a id="sharedLink" href="https://tiagoaoa.github.io/santas-workshop/">https://tiagoaoa.github.io/santas-workshop/</a>
       </div>
     </form>
   </dialog>
